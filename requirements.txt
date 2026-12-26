@@ -1,1 +1,1 @@
-numpy
+# The labs use only the Python standard library. Nothing to install.
