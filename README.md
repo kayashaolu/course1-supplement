@@ -26,7 +26,7 @@ course1-supplement/
 │   ├── part2-viral-growth.md     # Challenge 1, Part 2: Viral Growth Evolution
 │   └── part3-live-streaming.md   # Challenge 1, Part 3: Live Cooking Sessions
 │
-├── requirements.txt
+├── requirements.txt           # One comment line; there is nothing to install
 └── LICENSE
 ```
 
@@ -61,18 +61,15 @@ course1-supplement/
 ```bash
 git clone https://github.com/kayashaolu/course1-supplement.git
 cd course1-supplement
-
-python3 -m venv venv
-source venv/bin/activate   # Windows: venv\Scripts\activate
-
-pip install -r requirements.txt
 ```
+
+Nothing else to install: the labs use only the Python standard library.
 
 ### Run a lab
 
 ```bash
-python labs/course1/lab1_queue_worker.py
-python labs/course1/lab2_time_worker.py
+python3 labs/course1/lab1_queue_worker.py
+python3 labs/course1/lab2_time_worker.py
 ```
 
 Each lab is self-contained, prints a typewriter-style narrative, and asks 3 multiple-choice questions per experiment. Read the prompts and answer at your own pace.
