@@ -27,6 +27,10 @@ import itertools
 import threading
 from typing import Optional
 
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+
 # Dual-mode import so this file works in both layouts:
 #   1. Monorepo / standalone:  building_blocks.py sits next to this file (sibling import)
 #   2. course1-supplement repo: building_blocks/ is a top-level package; we add the
@@ -306,7 +310,7 @@ implement features, and why users get frustrated!
         self.typewriter_print("\n🚀 Starting Service building block processing...")
         self.typewriter_print("Notice how each request BLOCKS until completion!\n")
         
-        start_time = time.time()
+        start_time = time.perf_counter()
         
         for endpoint in endpoints:
             self.typewriter_print(f"📤 User clicks: {endpoint}", speed=self.fast_typewriter_speed)
@@ -321,7 +325,7 @@ implement features, and why users get frustrated!
                 self.typewriter_print(f"   ❌ Service error: {response['error']}", speed=self.fast_typewriter_speed)
             print()
         
-        total_time = time.time() - start_time
+        total_time = time.perf_counter() - start_time
         self.experiment_times['experiment_1'] = total_time
         
         # Show Service statistics
@@ -481,7 +485,7 @@ of system thinking!
         self.typewriter_print("\n🚀 Starting Queue + Worker async system...")
         self.typewriter_print("Notice how the Queue building block handles message routing!\n")
 
-        start_time = time.time()
+        start_time = time.perf_counter()
 
         for task_name, message_type, duration in tasks:
             self.typewriter_print(f"📤 Submitting to Queue: {task_name}", speed=self.fast_typewriter_speed)
@@ -524,7 +528,7 @@ of system thinking!
         if elapsed_time >= max_wait_time:
             self.print_warning(f"Timeout reached after {max_wait_time}s - continuing with current results")
         
-        total_time = time.time() - start_time
+        total_time = time.perf_counter() - start_time
         self.experiment_times['experiment_2'] = total_time
         
         # Show Queue statistics
@@ -687,7 +691,7 @@ The Queue building block will intelligently distribute work!
         print("\n🚀 Starting Queue + single Worker processing...")
         print("⏳ Queue will route tasks ONE AT A TIME to single Worker...\n")
         
-        start_time_single = time.time()
+        start_time_single = time.perf_counter()
 
         # Submit all tasks to Queue with proper message types
         for task_name, job_type, duration in tasks:
@@ -725,7 +729,7 @@ The Queue building block will intelligently distribute work!
         if elapsed_time >= max_wait_time:
             self.print_warning(f"Timeout reached after {max_wait_time}s - continuing with current results")
         
-        single_time = time.time() - start_time_single
+        single_time = time.perf_counter() - start_time_single
         
         # Show single worker stats
         single_stats = single_worker.get_stats()
@@ -821,7 +825,7 @@ The Queue building block will intelligently distribute work!
         print("\n🚀 Starting Queue + 3 Workers processing...")
         print("⚡ Queue will intelligently distribute tasks SIMULTANEOUSLY!\n")
         
-        start_time_parallel = time.time()
+        start_time_parallel = time.perf_counter()
 
         # Submit all tasks to Queue with proper message types
         for task_name, job_type, duration in tasks:
@@ -860,7 +864,7 @@ The Queue building block will intelligently distribute work!
         if elapsed_time >= max_wait_time:
             self.print_warning(f"Timeout reached after {max_wait_time}s - continuing with current results")
         
-        parallel_time = time.time() - start_time_parallel
+        parallel_time = time.perf_counter() - start_time_parallel
         
         # Show multi-worker stats
         multi_queue_stats = multi_queue.get_stats()
@@ -1022,7 +1026,7 @@ for everyone else.
         print("\n🚀 Starting Queue + Worker resilient system test...")
         print("Some tasks will fail (30% chance) - watch how the system handles it!\n")
         
-        start_time = time.time()
+        start_time = time.perf_counter()
         
         # Submit all tasks to Queue
         for i, task_name in enumerate(tasks, 1):
@@ -1068,7 +1072,7 @@ for everyone else.
         if elapsed_time >= max_wait_time:
             self.print_warning(f"Timeout reached after {max_wait_time}s - continuing with current results")
         
-        total_time = time.time() - start_time
+        total_time = time.perf_counter() - start_time
         self.experiment_times['experiment_4'] = total_time
         
         # Analyze results

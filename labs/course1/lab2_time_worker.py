@@ -38,6 +38,10 @@ import argparse
 from datetime import datetime
 from typing import Optional, Dict, List
 
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+
 # Dual-mode import so this file works in both layouts:
 #   1. Monorepo / standalone:  building_blocks.py and external_entities.py sit
 #      next to this file (sibling import)
@@ -149,12 +153,12 @@ class TimeWorkerLabExperience:
             "Data Cleanup": "sudo find /var/log -name '*.log' -mtime +30 -exec rm {} \\; && df -h | grep -E '^/dev/' | awk '{print $5}' | sed 's/%//'"
         }
         
-        start_time = time.time()
+        start_time = time.perf_counter()
         mistakes = 0
         task_times = []
         
         for task_name, command in commands.items():
-            task_start = time.time()
+            task_start = time.perf_counter()
             
             self.typewriter_print(f"\n🚨 WORKER TASK: {task_name}")
             self.typewriter_print("📋 Type this command EXACTLY (copy-paste is disabled in production!):")
@@ -213,7 +217,7 @@ class TimeWorkerLabExperience:
                         self.typewriter_print("🔥 In production, these mistakes could break the system!")
                     print()
             
-            task_time = time.time() - task_start
+            task_time = time.perf_counter() - task_start
             task_times.append(task_time)
             
             # Simulate forgetting or delays between tasks
@@ -226,7 +230,7 @@ class TimeWorkerLabExperience:
                 time.sleep(2)
                 self.typewriter_print("🚨 ALERT: Disk space at 95%! Need cleanup NOW!")
         
-        total_time = time.time() - start_time
+        total_time = time.perf_counter() - start_time
         
         self.typewriter_print(f"\n📊 MANUAL EXECUTION SUMMARY:")
         self.typewriter_print(f"   Total time: {total_time:.1f} seconds")
@@ -318,7 +322,7 @@ class TimeWorkerLabExperience:
         self.typewriter_print("Notice how your role changes from manual operator to system observer.")
         print()
         
-        start_time = time.time()
+        start_time = time.perf_counter()
         
         # Create Time entity for triggering Worker tasks
         business_time_entity = Time("business_scheduler")
@@ -382,9 +386,9 @@ class TimeWorkerLabExperience:
         task_worker.start()
         
         try:
-            start_time = time.time()
-            while time.time() - start_time < 25:  # Run for 25 seconds
-                elapsed = int(time.time() - start_time)
+            start_time = time.perf_counter()
+            while time.perf_counter() - start_time < 25:  # Run for 25 seconds
+                elapsed = int(time.perf_counter() - start_time)
                 stats = task_worker.get_stats()
                 
                 self.direct_print(f"\n🔄 Automated system running... ({elapsed}s elapsed)")
@@ -402,7 +406,7 @@ class TimeWorkerLabExperience:
             task_worker.stop()
             
             # Show final statistics
-            total_time = time.time() - start_time
+            total_time = time.perf_counter() - start_time
             final_stats = task_worker.get_stats()
             self.typewriter_print(f"\n📊 AUTOMATION SUMMARY:")
             self.typewriter_print(f"   Total elapsed time: {total_time:.1f} seconds")
@@ -579,9 +583,9 @@ class TimeWorkerLabExperience:
         compliance_jobs = 0
         
         try:
-            start_time = time.time()
-            while time.time() - start_time < 22:  # Run for 22 seconds
-                elapsed = int(time.time() - start_time)
+            start_time = time.perf_counter()
+            while time.perf_counter() - start_time < 22:  # Run for 22 seconds
+                elapsed = int(time.perf_counter() - start_time)
                 
                 # Count jobs by domain
                 completed_jobs = shared_worker.completed_jobs
@@ -730,9 +734,9 @@ class TimeWorkerLabExperience:
         resilient_worker.start()
         
         try:
-            start_time = time.time()
-            while time.time() - start_time < 16:  # Run for 16 seconds
-                elapsed = int(time.time() - start_time)
+            start_time = time.perf_counter()
+            while time.perf_counter() - start_time < 16:  # Run for 16 seconds
+                elapsed = int(time.perf_counter() - start_time)
                 stats = resilient_worker.get_stats()
                 
                 self.direct_print(f"\n💪 Resilient Time + Worker system running... ({elapsed}s elapsed)")
